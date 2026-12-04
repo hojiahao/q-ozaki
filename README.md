@@ -1,6 +1,18 @@
-# Vary the Width, Round Once
+# Q-Ozaki: Joint Selection of Storage and Compute Precision for GPU Matrix Products
 
-Research code for *Vary the Width, Round Once: Correctly Rounded FP64 Matrix Multiplication on GPUs*. For finite binary64 inputs, each matrix entry is the exact dot product rounded once to binary64, to nearest with ties to even. Rows of the left operand and columns of the right operand can occupy different integer widths after exact scaling by powers of two. Grouping them lets each output rectangle use enough CRT moduli for its own range. The GPU benchmark compares uniform execution, two fixed bin widths, and the paper's frozen selector.
+**Q-Ozaki：在精度约束下联合选择 GPU 矩阵乘的存储表示与计算精度**
+
+Q-Ozaki studies which bytes a matrix product needs to read under a given accuracy and memory budget. For scientific products the target is the correctly rounded dot product of the original binary64 operands. For decode attention the relevant quantities are score error, attention-output error, cache size and latency. Each experiment reports the accuracy target it uses.
+
+The existing CUDA backend groups rows and columns by occupied bit span and computes exact residues, with wide accumulation for out-of-range blocks. Six-device timings concern that backend. The new storage and attention pilots run on the CPU. GPU comparisons of compact codes, correction reads and full decode latency are planned.
+
+### Research questions
+
+1. When do compact codes contain enough information to round an exact dot product, and which blocks require corrections?
+2. At a fixed memory budget, how much do materialized, regenerated, or packed residue planes cost to read and compute?
+3. At a fixed attention error budget, when does a decoder benefit from reading only part of the key code? We compare ordinary scalar quantization, RaBitQ and the inner-product variant of TurboQuant under explicit byte budgets.
+
+[Research design and experiment sequence in Chinese](docs/q-ozaki-study.zh.md)
 
 ## Build and test
 
