@@ -1,0 +1,7 @@
+input,implementation,m,n,k,verified_outputs,fallback_outputs,max_channels,original_operand_bytes,stored_plane_payload_bytes,peak_compute_plane_scratch_bytes,logical_plane_values,main_bytes,correction_bytes,codec_metadata_bytes,tiles,tiles_with_corrections,values_with_corrections
+digits-call0.bin,retained-int8,64,64,1797,4096,0,3,1840128,657702,0,657702,0,0,0,0,0,0
+digits-call0.bin,on-demand-int8,64,64,1797,4096,0,3,1840128,0,219234,657702,0,0,0,0,0,0
+digits-call0.bin,nibble-plus-correction,64,64,1797,4096,0,3,1840128,512424,219234,657702,329034,120768,62622,10614,8040,222906
+breast_cancer-call0.bin,retained-int8,30,30,569,900,0,18,273120,614520,0,614520,0,0,0,0,0,0
+breast_cancer-call0.bin,on-demand-int8,30,30,569,900,0,18,273120,0,34140,614520,0,0,0,0,0,0
+breast_cancer-call0.bin,nibble-plus-correction,30,30,569,900,0,18,273120,625320,34140,614520,307800,307800,9720,9720,9720,561704
