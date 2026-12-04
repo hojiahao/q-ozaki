@@ -12,7 +12,18 @@ The existing CUDA backend groups rows and columns by occupied bit span and compu
 2. At a fixed memory budget, how much do materialized, regenerated, or packed residue planes cost to read and compute?
 3. At a fixed attention error budget, when does a decoder benefit from reading only part of the key code? We compare ordinary scalar quantization, RaBitQ and the inner-product variant of TurboQuant under explicit byte budgets.
 
-[Research design and experiment sequence in Chinese](docs/q-ozaki-study.zh.md)
+### Implementation
+
+| Component | Code and reproducible example |
+|---|---|
+| Exact scientific products | [C++17 storage replay](tools/qozaki_residue_storage.cpp), [packed residue codec](include/qozaki_residue_codec.hpp) and [two public matrix cases](runbooks/residue-storage/) |
+| Decode attention | [C++17 attention replay](tools/qozaki_attention_replay.cpp), [captured query, keys and values](runbooks/attention/fixture/) and [RaBitQ and TurboQuant reference implementations](runbooks/quantizer-reference/) |
+| GPU microbenchmark | [CUDA plane decoding and dense-copy control](benchmarks/qozaki_residue_decode.cu), with a [host-side verifier and run commands](runbooks/residue-storage/) |
+| Lossless packing of key scales | [Block format, decoder and paired validation](runbooks/attention/scale-packing.md) |
+
+On two archived scientific products, all three CPU plans matched the reference bits at 4,996 output coordinates. The packed representation occupied 512,424 bytes versus 657,702 bytes of retained INT8 planes on the Digits input, before decoding workspace. On the breast cancer input it occupied 625,320 versus 614,520 bytes. In one real eight-dimensional attention head, a three-modulus computation and a direct integer dot product agreed for the same quantized queries and keys. The key payload occupied 992 and 544 bytes, respectively. [Scientific records](runbooks/residue-storage/expected.csv) · [Attention records](runbooks/attention/fixture/tolerance-2.csv)
+
+In 32 CPU query-head replays from four prompts, lossless packing of the FP32 scales reduced total serialized key bytes from 16,768 to 15,222. Including the values, this saved 1.94%. All 1,968 scores and 256 head-output components matched the fixed INT4 baseline bit for bit. The pilot used eight-dimensional heads and counted each query head separately. A second method encoded selected key rows at two bits. At a row-error threshold of 0.25, it saved 0.65% of the combined key and value payload, and median relative attention-output error rose from 0.2454 to 0.3912. [Lossless control](runbooks/attention/scale-summary.csv) · [Mixed-width results](runbooks/attention/append-summary.csv)
 
 ## Build and test
 

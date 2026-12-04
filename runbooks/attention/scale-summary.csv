@@ -1,0 +1,2 @@
+captures,history_rows,fixed_key_bytes,packed_key_bytes,value_bytes,packed_blocks,raw_blocks,checked_scales,checked_scores,checked_outputs,smallest_key_saving_B,largest_key_saving_B
+32,1936,16768,15222,62976,128,0,1936,1968,256,42,53
