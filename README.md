@@ -2,7 +2,7 @@
 
 **Q-Ozaki：在精度约束下联合选择 GPU 矩阵乘的存储表示与计算精度**
 
-Q-Ozaki studies which bytes a matrix product needs to read under a given accuracy and memory budget. For scientific products the target is the correctly rounded dot product of the original binary64 operands. For decode attention the relevant quantities are score error, attention-output error, cache size and latency. Each experiment reports the accuracy target it uses.
+Q-Ozaki studies which bytes a matrix product needs to read under a given accuracy and memory budget. For scientific products we study a user-specified error tolerance, with correctly rounded products of the original binary64 operands as a separate target and reference. For decode attention the relevant quantities are score error, attention-output error, cache size and latency. Each experiment reports the accuracy target it uses.
 
 The existing CUDA backend groups rows and columns by occupied bit span and computes exact residues, with wide accumulation for out-of-range blocks. Six-device timings concern that backend. The new storage and attention pilots run on the CPU. GPU comparisons of compact codes, correction reads and full decode latency are planned.
 
