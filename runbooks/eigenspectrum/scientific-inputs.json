@@ -1,0 +1,22 @@
+{
+  "ELSES_MATRIX_PPE354_A.mtx": {
+    "sha256": "7224a0e54951dd37a6d10a4a608ace3a3c1365c7b13bca23117dbc13ab836be7",
+    "download_url": "https://isspns-gitlab.issp.u-tokyo.ac.jp/api/v4/projects/46/repository/files/data%2Felses%2FELSES_MATRIX_PPE354%2FELSES_MATRIX_PPE354_A.mtx/raw?ref=e34c2fa5aa6fa231f0a9c6b78afd55c1a2cb5e44&lfs=true",
+    "bytes": 436226
+  },
+  "ELSES_MATRIX_PPE354_B.mtx": {
+    "sha256": "6c7eb8120e8ed4a1f8f32328c2a8aab4cfb277463af912b548351b358bd68b92",
+    "download_url": "https://isspns-gitlab.issp.u-tokyo.ac.jp/api/v4/projects/46/repository/files/data%2Felses%2FELSES_MATRIX_PPE354%2FELSES_MATRIX_PPE354_B.mtx/raw?ref=e34c2fa5aa6fa231f0a9c6b78afd55c1a2cb5e44&lfs=true",
+    "bytes": 436226
+  },
+  "ELSES_MATRIX_PPE3594_A.mtx": {
+    "sha256": "268c00895b5b307a5327ac389d4e191e6fd5973a57249d6580af2917f56bc384",
+    "download_url": "https://isspns-gitlab.issp.u-tokyo.ac.jp/api/v4/projects/46/repository/files/data%2Felses%2FELSES_MATRIX_PPE3594%2FELSES_MATRIX_PPE3594_A.mtx/raw?ref=e34c2fa5aa6fa231f0a9c6b78afd55c1a2cb5e44&lfs=true",
+    "bytes": 2131020
+  },
+  "ELSES_MATRIX_PPE3594_B.mtx": {
+    "sha256": "8ae8814c6d5be03af2ef6f702787bf119db9e25b1b77177fba1d44a71f49f0e0",
+    "download_url": "https://isspns-gitlab.issp.u-tokyo.ac.jp/api/v4/projects/46/repository/files/data%2Felses%2FELSES_MATRIX_PPE3594%2FELSES_MATRIX_PPE3594_B.mtx/raw?ref=e34c2fa5aa6fa231f0a9c6b78afd55c1a2cb5e44&lfs=true",
+    "bytes": 2131020
+  }
+}
