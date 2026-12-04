@@ -40,3 +40,19 @@ All modes retain the original FP64 operands. The summary reports these bytes sep
 | Breast Cancer | 900 | 614,520 | 625,320 | 34,140 |
 
 On Digits the packed payload falls by 22.09%, yet packed payload plus compute scratch reaches 731,658 bytes. On Breast Cancer every packed tile uses corrections and the payload grows by 1.76%. The on-demand path needs no persistent plane payload and regenerates INT8 planes from FP64 as it proceeds. The paired comparison leaves all computed channels fixed and measures representation sizes. The recorded counters establish no timing or bandwidth result.
+
+## CUDA materialization microbenchmark
+
+The optional target `qozaki_residue_decode_gpu` reads the same inputs. It takes the exact planes selected by the row/column plan, packs them on the host, and builds a uint32 offset for every 64-element tile so warps can find tiles independently. It compares a device-to-device copy of retained dense INT8 planes with a kernel that decodes the compact planes to a separate dense INT8 destination. Both paths independently copy the result to the host and verify every byte against the original exact planes before the timed rounds.
+
+Run on a machine with an NVIDIA driver, a CUDA development toolkit including nvcc and cuBLAS, CMake and Boost. Configure the architecture for the installed device and toolkit. The example uses SM100 (B200).
+
+```sh
+cmake -S . -B build-gpu -DCMAKE_BUILD_TYPE=Release -DOZAKI_ENABLE_CUDA=ON -DBUILD_TESTING=OFF -DCMAKE_CUDA_ARCHITECTURES=100
+cmake --build build-gpu --target qozaki_residue_decode_gpu qozaki_residue_storage -j4
+build-gpu/qozaki_residue_storage inputs/digits-call0.bin inputs/breast_cancer-call0.bin
+build-gpu/qozaki_residue_decode_gpu inputs/digits-call0.bin 10 50 > digits-decode-gpu.csv
+build-gpu/qozaki_residue_decode_gpu inputs/breast_cancer-call0.bin 10 50 > breast-cancer-decode-gpu.csv
+```
+
+CUDA events measure the average device-stream time per materialization over repeated launches on the same buffers. Method order alternates each round. Matrix input reading, CPU encoding, table generation, allocations, host transfers, verification, GEMM and final rounding fall outside this time window. Device copy is the baseline for explicitly materializing an extra buffer. A retained-plane GEMM can consume the existing input directly. These small cases can fit in device cache. Measure HBM counters separately on larger independent workloads before making a bandwidth claim. The per-tile index costs a further 42,456 bytes on Digits and 38,880 bytes on Breast Cancer. GPU timings are pending.
